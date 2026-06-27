@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram</title>
+  <!-- Google Fonts for typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="https://www.instagram.com/static/images/ico/favicon.ico/36b30c2c9254.ico">
+</head>
+<body>
+
+  <!-- Core State Toggles (Pure CSS Interactivity) -->
+  <input type="checkbox" id="logged-in-state" class="state-toggle-input">
+  <input type="checkbox" id="dark-mode-state" class="state-toggle-input">
+  <input type="radio" name="auth-mode" id="auth-login" class="state-toggle-input" checked>
+  <input type="radio" name="auth-mode" id="auth-signup" class="state-toggle-input">
+
+  <div id="app-wrapper">
+    
+    <!-- ==================================================== -->
+    <!-- LOGGED OUT VIEW (Landing Page)                      -->
+    <!-- ==================================================== -->
+    <main class="logged-out-view">
+      <div class="landing-container">
+        
+        <!-- Left Panel: Animated Phone Slideshow -->
+        <section class="phone-panel">
+          <div class="phone-mockup">
+            <!-- Dynamic Island/Notch -->
+            <div class="dynamic-island">
+              <span class="camera-dot"></span>
+              <span class="speaker-bar"></span>
+            </div>
+            
+            <!-- Screen area -->
+            <div class="phone-screen">
+              <!-- Animated Slideshow inside the screen -->
+              <div class="slideshow">
+                
+                <!-- Slide 1: Home Feed UI Mock -->
+                <div class="slide slide-1">
+                  <div class="mock-header">
+                    <span class="mock-logo">Instagram</span>
+                    <div class="mock-icons">
+                      <span class="mock-icon heart"></span>
+                      <span class="mock-icon send"></span>
+                    </div>
+                  </div>
+                  <div class="mock-stories">
+                    <span class="mock-story outline"></span>
+                    <span class="mock-story outline"></span>
+                    <span class="mock-story outline"></span>
+                    <span class="mock-story outline"></span>
+                  </div>
+                  <div class="mock-post">
+                    <div class="mock-post-header">
+                      <span class="mock-avatar"></span>
+                      <span class="mock-username">travel_seeker</span>
+                    </div>
+                    <div class="mock-post-image pic-1"></div>
+                    <div class="mock-post-footer">
+                      <div class="mock-actions"></div>
+                      <div class="mock-likes">Liked by 2,401 others</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 2: Explore Grid UI Mock -->
+                <div class="slide slide-2">
+                  <div class="mock-header search-bar-header">
+                    <div class="mock-search-bar">Search</div>
+                  </div>
+                  <div class="mock-explore-grid">
+                    <div class="grid-item pic-2"></div>
+                    <div class="grid-item pic-3"></div>
+                    <div class="grid-item pic-4"></div>
+                    <div class="grid-item pic-5"></div>
+                    <div class="grid-item pic-6"></div>
+                    <div class="grid-item pic-7"></div>
+                  </div>
+                </div>
+
+                <!-- Slide 3: Reels Screen UI Mock -->
+                <div class="slide slide-3">
+                  <div class="mock-reels-container pic-8">
+                    <div class="reels-overlay">
+                      <div class="reels-left">
+                        <span class="reels-user">@nature_clicks</span>
+                        <p class="reels-desc">Chasing sunsets in Switzerland! 🏔️✨</p>
+                      </div>
+                      <div class="reels-right">
+                        <span class="reels-action heart"></span>
+                        <span class="reels-action comment"></span>
+                        <span class="reels-action share"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 4: Profile Screen UI Mock -->
+                <div class="slide slide-4">
+                  <div class="mock-header profile-header-bar">
+                    <span class="mock-username-title">john_doe</span>
+                  </div>
+                  <div class="mock-profile-info">
+                    <div class="mock-profile-top">
+                      <span class="mock-profile-avatar"></span>
+                      <div class="mock-stats">
+                        <div><strong>84</strong><span>Posts</span></div>
+                        <div><strong>1.2k</strong><span>Followers</span></div>
+                        <div><strong>420</strong><span>Following</span></div>
+                      </div>
+                    </div>
+                    <div class="mock-bio">
+                      <strong>John Doe</strong>
+                      <p>Photographer & Designer 📸🎨</p>
+                    </div>
+                  </div>
+                  <div class="mock-profile-posts">
+                    <div class="profile-grid-item pic-3"></div>
+                    <div class="profile-grid-item pic-4"></div>
+                    <div class="profile-grid-item pic-7"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Panel: Auth Cards (Login and Signup) -->
+        <section class="auth-panel">
+          
+          <!-- LOGIN CARD -->
+          <div class="auth-card login-card">
+            <h1 class="instagram-logo-header">Instagram</h1>
+            
+            <form class="auth-form" onsubmit="return false;">
+              <div class="input-group">
+                <input type="text" id="login-username-input" class="auth-input" placeholder=" " required autocomplete="username">
+                <label for="login-username-input" class="floating-label">Phone number, username, or email</label>
+              </div>
+              <div class="input-group">
+                <input type="password" id="login-password-input" class="auth-input" placeholder=" " required autocomplete="current-password">
+                <label for="login-password-input" class="floating-label">Password</label>
+              </div>
+              
+              <!-- Checkbox label behaves as the trigger to "log in" -->
+              <label for="logged-in-state" class="auth-btn submit-btn">Log In</label>
+              
+              <div class="divider">
+                <span class="divider-line"></span>
+                <span class="divider-text">OR</span>
+                <span class="divider-line"></span>
+              </div>
+              
+              <button class="fb-login-btn" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                Log in with Facebook
+              </button>
+              
+              <a href="#" class="forgot-password">Forgot password?</a>
+            </form>
+          </div>
+
+          <!-- SIGNUP CARD -->
+          <div class="auth-card signup-card">
+            <h1 class="instagram-logo-header">Instagram</h1>
+            <p class="signup-intro">Sign up to see photos and videos from your friends.</p>
+            
+            <button class="fb-login-btn signup-fb-btn" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              Log in with Facebook
+            </button>
+
+            <div class="divider">
+              <span class="divider-line"></span>
+              <span class="divider-text">OR</span>
+              <span class="divider-line"></span>
+            </div>
+
+            <form class="auth-form" onsubmit="return false;">
+              <div class="input-group">
+                <input type="text" id="signup-email-input" class="auth-input" placeholder=" " required autocomplete="email">
+                <label for="signup-email-input" class="floating-label">Mobile Number or Email</label>
+              </div>
+              <div class="input-group">
+                <input type="text" id="signup-name-input" class="auth-input" placeholder=" " required autocomplete="name">
+                <label for="signup-name-input" class="floating-label">Full Name</label>
+              </div>
+              <div class="input-group">
+                <input type="text" id="signup-username-input" class="auth-input" placeholder=" " required autocomplete="username">
+                <label for="signup-username-input" class="floating-label">Username</label>
+              </div>
+              <div class="input-group">
+                <input type="password" id="signup-password-input" class="auth-input" placeholder=" " required autocomplete="new-password">
+                <label for="signup-password-input" class="floating-label">Password</label>
+              </div>
+
+              <p class="signup-terms">
+                People who use our service may have uploaded your contact information to Instagram. <a href="#">Learn More</a>
+                <br><br>
+                By signing up, you agree to our <a href="#">Terms</a> , <a href="#">Privacy Policy</a> and <a href="#">Cookies Policy</a> .
+              </p>
+
+              <!-- Checkbox label behaves as the trigger to "sign up & log in" -->
+              <label for="logged-in-state" class="auth-btn submit-btn">Sign Up</label>
+            </form>
+          </div>
+
+          <!-- CARD TOGGLE BOX -->
+          <div class="auth-card toggle-card">
+            <span class="login-prompt-text">Don't have an account? <label for="auth-signup" class="toggle-auth-label">Sign up</label></span>
+            <span class="signup-prompt-text">Have an account? <label for="auth-login" class="toggle-auth-label">Log in</label></span>
+          </div>
+
+          <!-- APP STORES PANEL -->
+          <div class="app-stores-section">
+            <p>Get the app.</p>
+            <div class="stores-row">
+              <a href="#" class="store-badge apple-badge">
+                <img src="https://static.cdninstagram.com/rsrc.php/v3/yt/r/Y23eFSrGkdl.png" alt="Download on App Store" class="store-badge-img">
+              </a>
+              <a href="#" class="store-badge google-badge">
+                <img src="https://static.cdninstagram.com/rsrc.php/v3/yz/r/c5Rp7Ym-KzZ.png" alt="Get it on Google Play" class="store-badge-img">
+              </a>
+            </div>
+          </div>
+
+        </section>
+      </div>
+      
+      <!-- Footer links for logged-out screen -->
+      <footer class="logged-out-footer">
+        <div class="footer-links">
+          <a href="#">Meta</a>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Jobs</a>
+          <a href="#">Help</a>
+          <a href="#">API</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Locations</a>
+          <a href="#">Instagram Lite</a>
+          <a href="#">Threads</a>
+          <a href="#">Contact Uploading & Non-Users</a>
+          <a href="#">Meta Verified</a>
+        </div>
+        <div class="footer-bottom">
+          <div class="language-dropdown">
+            <span>English</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+            </svg>
+          </div>
+          <span class="copyright">© 2026 Instagram from Meta</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ==================================================== -->
+    <!-- LOGGED IN VIEW (App Dashboard)                      -->
+    <!-- ==================================================== -->
+    <div class="logged-in-view">
+      
+      <!-- Left Sidebar Navigation -->
+      <nav class="sidebar-nav">
+        <div class="sidebar-logo">
+          <!-- Text Wordmark Logo (SVG) -->
+          <svg class="instagram-logo-svg" width="103" height="29" viewBox="0 0 175 51" fill="currentColor">
+            <path d="M121.72 13.19c-8.91 0-14.88 5.71-14.88 14.81v.09c0 9.07 5.86 14.88 14.77 14.88s14.83-5.69 14.83-14.81v-.09c0-9.14-5.84-14.88-14.72-14.88zm8.61 14.93c0 6-3.23 9.87-8.61 9.87s-8.66-3.87-8.66-9.8v-.09c0-6 3.23-9.87 8.66-9.87s8.61 3.87 8.61 9.8zM157.94 13.19c-8.91 0-14.88 5.71-14.88 14.81v.09c0 9.07 5.86 14.88 14.77 14.88s14.83-5.69 14.83-14.81v-.09c0-9.14-5.84-14.88-14.72-14.88zm8.61 14.93c0 6-3.23 9.87-8.61 9.87s-8.66-3.87-8.66-9.8v-.09c0-6 3.23-9.87 8.66-9.87s8.61 3.87 8.61 9.8zm-91.13-14c-8.52 0-14.28 5-14.28 14v.09c0 9 5.76 14 14.28 14a13.3 13.3 0 0010.59-4.82v4.06c0 6-3 9.17-8.49 9.17a9.38 9.38 0 01-8.54-5.87l-5.62 2.33A15.34 15.34 0 0068 50.13c8.89 0 14.51-5.26 14.51-15V14h-5.7v3.74A13.43 13.43 0 0075.42 14.12zm-.3 14c0-5.86 3.2-9.75 8.16-9.75s8.12 3.89 8.12 9.77v.09c0 5.88-3.15 9.78-8.12 9.78s-8.16-3.89-8.16-9.89zm101-14.93h-5.82v28.85h5.82V13.19zM10.82 2.1c0 1.83-1.42 3.32-3.32 3.32S4.18 3.93 4.18 2.1 5.6 -1.22 7.5 -1.22 10.82.27 10.82 2.1zm.93 11.09h-5.8v28.85h5.8V13.19zm24.77 0c-4.93 0-8.91 2.37-10.74 5.92V14h-5.82v28.85h5.82V27.42c0-5.36 3.63-8.49 8.08-8.49s7.49 3.06 7.49 8.35v14.76h5.82V26.23c0-8.4-4.22-13.04-10.65-13.04zM3.44.88L.8.88l-1.3-.88v-.4h3.94zm23.63 12.31c-8.91 0-14.88 5.71-14.88 14.81v.09c0 9.07 5.86 14.88 14.77 14.88s14.83-5.69 14.83-14.81v-.09c0-9.14-5.84-14.88-14.72-14.88zm8.61 14.93c0 6-3.23 9.87-8.61 9.87s-8.66-3.87-8.66-9.8v-.09c0-6 3.23-9.87 8.66-9.87s8.61 3.87 8.61 9.8z"/>
+          </svg>
+          <svg class="instagram-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.88z"/>
+          </svg>
+        </div>
+
+        <!-- Sidebar Navigation List -->
+        <ul class="nav-links">
+          <li class="nav-item active">
+            <a href="#">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9.005 16.545a2.997 2.997 0 012.997-2.997h0a2.997 2.997 0 012.997 2.997v5.205a.25.25 0 01-.25.25h-5.494a.25.25 0 01-.25-.25v-5.205z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>
+                <path d="M2.023 10.024a1.25 1.25 0 01.378-.84l8.72-8.31a1.25 1.25 0 011.758.001l8.72 8.31a1.25 1.25 0 01-.861 2.155H18.75v8.91a1.75 1.75 0 01-1.75 1.75H7a1.75 1.75 0 01-1.75-1.75V11.34H3.012a1.25 1.25 0 01-.989-1.316z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>
+              </svg>
+              <span class="nav-text">Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span class="nav-text">Search</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+              <span class="nav-text">Explore</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span class="nav-text">Reels</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span class="nav-text">Messages</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span class="nav-text">Notifications</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              <span class="nav-text">Create</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#">
+              <div class="nav-avatar-mock">JD</div>
+              <span class="nav-text">Profile</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Sidebar Footer Action Toggles -->
+        <div class="sidebar-footer">
+          <!-- Dark Mode Toggle Trigger -->
+          <label for="dark-mode-state" class="sidebar-btn-toggle dark-mode-label">
+            <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="nav-text theme-text-light">Light Mode</span>
+            <span class="nav-text theme-text-dark">Dark Mode</span>
+          </label>
+
+          <!-- Log Out Trigger -->
+          <label for="logged-in-state" class="sidebar-btn-toggle logout-trigger-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span class="nav-text">Log Out</span>
+          </label>
+        </div>
+      </nav>
+
+      <!-- Bottom Navigation for Mobile Logged-in View -->
+      <nav class="mobile-bottom-nav">
+        <a href="#" class="mobile-nav-link active">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9.005 16.545a2.997 2.997 0 012.997-2.997h0a2.997 2.997 0 012.997 2.997v5.205a.25.25 0 01-.25.25h-5.494a.25.25 0 01-.25-.25v-5.205z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            <path d="M2.023 10.024a1.25 1.25 0 01.378-.84l8.72-8.31a1.25 1.25 0 011.758.001l8.72 8.31a1.25 1.25 0 01-.861 2.155H18.75v8.91a1.75 1.75 0 01-1.75 1.75H7a1.75 1.75 0 01-1.75-1.75V11.34H3.012a1.25 1.25 0 01-.989-1.316z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#" class="mobile-nav-link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+        <a href="#" class="mobile-nav-link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </a>
+        <a href="#" class="mobile-nav-link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </a>
+        <a href="#" class="mobile-nav-link">
+          <div class="nav-avatar-mock">JD</div>
+        </a>
+      </nav>
+
+      <!-- Main Dash Content Layout -->
+      <main class="feed-container">
+        <div class="feed-main-content">
+          
+          <!-- Stories Bar -->
+          <div class="stories-bar">
+            <div class="story-item">
+              <div class="story-ring active">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Sarah" class="story-avatar">
+              </div>
+              <span class="story-username">sarah_k</span>
+            </div>
+            <div class="story-item">
+              <div class="story-ring active">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Mike" class="story-avatar">
+              </div>
+              <span class="story-username">mike_adventures</span>
+            </div>
+            <div class="story-item">
+              <div class="story-ring active">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Elena" class="story-avatar">
+              </div>
+              <span class="story-username">elena_art</span>
+            </div>
+            <div class="story-item">
+              <div class="story-ring">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="David" class="story-avatar">
+              </div>
+              <span class="story-username">david_clicks</span>
+            </div>
+            <div class="story-item">
+              <div class="story-ring">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" alt="Anna" class="story-avatar">
+              </div>
+              <span class="story-username">anna_design</span>
+            </div>
+          </div>
+
+          <!-- Feed Posts List -->
+          <div class="posts-list">
+            
+            <!-- Post 1 -->
+            <article class="feed-post">
+              <div class="post-header">
+                <div class="post-user-info">
+                  <div class="post-user-avatar">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Sarah">
+                  </div>
+                  <div class="post-user-names">
+                    <span class="post-username">sarah_k</span>
+                    <span class="post-location">Kyoto, Japan</span>
+                  </div>
+                </div>
+                <button class="post-more-btn" type="button">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 9.75A2.25 2.25 0 119.75 12 2.25 2.25 0 0112 9.75zm6.75 0A2.25 2.25 0 1116.5 12a2.25 2.25 0 012.25-2.25zM5.25 9.75A2.25 2.25 0 113 12a2.25 2.25 0 012.25-2.25z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Post Media -->
+              <div class="post-media-container">
+                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" alt="Beautiful landscape of Kyoto" class="post-img">
+              </div>
+
+              <!-- Post Actions -->
+              <div class="post-actions-panel">
+                <div class="post-actions-left">
+                  <button class="action-btn" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                  </button>
+                  <button class="action-btn" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                  </button>
+                  <button class="action-btn" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </button>
+                </div>
+                <button class="action-btn" type="button">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Post Info -->
+              <div class="post-info-panel">
+                <span class="likes-count"><strong>10,482 likes</strong></span>
+                <div class="post-caption">
+                  <span class="caption-username"><strong>sarah_k</strong></span>
+                  <span class="caption-text">Serenity in the temples of Kyoto. Golden hour hits different here. 🍁⛩️</span>
+                </div>
+                <span class="comments-link">View all 148 comments</span>
+                <span class="post-time">2 HOURS AGO</span>
+              </div>
+
+              <!-- Post Comment Field -->
+              <div class="post-comment-input-bar">
+                <input type="text" placeholder="Add a comment..." class="comment-field">
+                <button class="comment-post-btn" type="button">Post</button>
+              </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="feed-post">
+              <div class="post-header">
+                <div class="post-user-info">
+                  <div class="post-user-avatar">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Mike">
+                  </div>
+                  <div class="post-user-names">
+                    <span class="post-username">mike_adventures</span>
+                    <span class="post-location">Yosemite Valley</span>
+                  </div>
+                </div>
+                <button class="post-more-btn" type="button">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 9.75A2.25 2.25 0 119.75 12 2.25 2.25 0 0112 9.75zm6.75 0A2.25 2.25 0 1116.5 12a2.25 2.25 0 012.25-2.25zM5.25 9.75A2.25 2.25 0 113 12a2.25 2.25 0 012.25-2.25z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Post Media -->
+              <div class="post-media-container">
+                <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=800&q=80" alt="Beautiful landscape of Yosemite" class="post-img">
+              </div>
+
+              <!-- Post Actions -->
+              <div class="post-actions-panel">
+                <div class="post-actions-left">
+                  <button class="action-btn" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                  </button>
+                  <button class="action-btn" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                  </button>
+                  <button class="action-btn" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </button>
+                </div>
+                <button class="action-btn" type="button">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Post Info -->
+              <div class="post-info-panel">
+                <span class="likes-count"><strong>4,209 likes</strong></span>
+                <div class="post-caption">
+                  <span class="caption-username"><strong>mike_adventures</strong></span>
+                  <span class="caption-text">Woke up at 4 AM for this view. Completely worth the freezing cold. 🏔️🌲</span>
+                </div>
+                <span class="comments-link">View all 82 comments</span>
+                <span class="post-time">5 HOURS AGO</span>
+              </div>
+
+              <!-- Post Comment Field -->
+              <div class="post-comment-input-bar">
+                <input type="text" placeholder="Add a comment..." class="comment-field">
+                <button class="comment-post-btn" type="button">Post</button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Right Side Suggestions panel (Desktop only) -->
+        <aside class="suggestions-sidebar">
+          <div class="user-profile-widget">
+            <div class="widget-avatar">JD</div>
+            <div class="widget-user-details">
+              <span class="widget-username">john_doe</span>
+              <span class="widget-fullname">John Doe</span>
+            </div>
+            <label for="logged-in-state" class="widget-switch-btn">Switch</label>
+          </div>
+
+          <div class="suggestions-section-header">
+            <span class="suggestions-title">Suggested for you</span>
+            <a href="#" class="see-all-btn">See All</a>
+          </div>
+
+          <div class="suggestions-list">
+            <div class="suggested-user-row">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80" alt="Suggested User" class="suggested-avatar">
+              <div class="suggested-details">
+                <span class="suggested-username">lisa_codes</span>
+                <span class="suggested-reason">Followed by sarah_k</span>
+              </div>
+              <button class="follow-action-btn" type="button">Follow</button>
+            </div>
+            <div class="suggested-user-row">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=80&q=80" alt="Suggested User" class="suggested-avatar">
+              <div class="suggested-details">
+                <span class="suggested-username">alex_pixels</span>
+                <span class="suggested-reason">Popular</span>
+              </div>
+              <button class="follow-action-btn" type="button">Follow</button>
+            </div>
+            <div class="suggested-user-row">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=80&q=80" alt="Suggested User" class="suggested-avatar">
+              <div class="suggested-details">
+                <span class="suggested-username">kate_webdev</span>
+                <span class="suggested-reason">New to Instagram</span>
+              </div>
+              <button class="follow-action-btn" type="button">Follow</button>
+            </div>
+          </div>
+
+          <footer class="sidebar-subfooter">
+            <div class="subfooter-links">
+              <a href="#">About</a> &middot; 
+              <a href="#">Help</a> &middot; 
+              <a href="#">Press</a> &middot; 
+              <a href="#">API</a> &middot; 
+              <a href="#">Jobs</a> &middot; 
+              <a href="#">Privacy</a> &middot; 
+              <a href="#">Terms</a> &middot; 
+              <a href="#">Locations</a> &middot; 
+              <a href="#">Language</a> &middot; 
+              <a href="#">Meta Verified</a>
+            </div>
+            <p class="subfooter-copyright">© 2026 INSTAGRAM FROM META</p>
+          </footer>
+        </aside>
+
+      </main>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
